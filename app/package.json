@@ -1,0 +1,16 @@
+{
+  "name": "node_workshop",
+  "version": "1.0.0",
+  "description": "Node.js é um ambiente de execução JavaScript multiplataforma e de código aberto que permite executar código JavaScript no lado do servidor, fora do contexto de um navegador web. A principal característica do Node.js é sua arquitetura orientada a eventos e não-bloqueante, que utiliza um modelo de I/O assíncrono.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "mello",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
