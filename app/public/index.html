@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-br" data-owner="fillmello">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API de Produtos • Portfólio de fillmello</title>
+  <meta name="description" content="Documentação da API de Produtos (Node + Express + PostgreSQL) do portfólio de fillmello." />
+  <link rel="icon" href="https://github.githubassets.com/favicons/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#0ea5e9', dark: '#0284c7' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+  <header class="sticky top-0 z-10 backdrop-blur bg-slate-950/70 border-b border-slate-800">
+    <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+      <h1 class="text-lg font-semibold tracking-tight">API de Produtos • Portfólio de <span class="text-brand">fillmello</span></h1>
+      <nav class="flex items-center gap-3">
+        <a class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 transition"
+           href="https://github.com/fillmello" target="_blank" rel="noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.41-1.35-1.79-1.35-1.79-1.1-.75.08-.73.08-.73 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.31 3.52 1 .11-.79.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.23-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.85 1.24 1.92 1.24 3.23 0 4.61-2.8 5.62-5.47 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-10 space-y-12">
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold">Visão Geral</h2>
+      <p class="text-slate-300">API REST construída com Node.js + Express + PostgreSQL. Suporta autenticação via JWT e controle de acesso por roles (USER, ADMIN). Esta API integra o portfólio de <strong>fillmello</strong>.</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="rounded-lg border border-slate-800 bg-slate-900 p-4">
+          <div class="text-xs text-slate-400">Base URL</div>
+          <div class="mt-1 font-mono text-sm">http://localhost:3000/api</div>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-900 p-4">
+          <div class="text-xs text-slate-400">Autenticação</div>
+          <div class="mt-1 font-mono text-sm">Authorization: Bearer &lt;token&gt;</div>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-900 p-4">
+          <div class="text-xs text-slate-400">Roles</div>
+          <div class="mt-1 text-sm">USER: leitura • ADMIN: leitura + escrita</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h3 class="text-xl font-semibold">Autenticação</h3>
+      <div class="rounded-lg border border-slate-800 bg-slate-900 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="font-medium">POST /seguranca/login</div>
+          <span class="text-xs px-2 py-0.5 rounded bg-slate-800 border border-slate-700">200</span>
+        </div>
+        <p class="text-slate-300 text-sm">Gera um token JWT para usar nas demais requisições.</p>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <div class="text-slate-400">Body (JSON)</div>
+            <pre class="mt-1 p-3 bg-slate-950 border border-slate-800 rounded"><code>{
+  "login": "user",
+  "senha": "123"
+}</code></pre>
+          </div>
+          <div>
+            <div class="text-slate-400">Resposta (200)</div>
+            <pre class="mt-1 p-3 bg-slate-950 border border-slate-800 rounded"><code>{
+  "id": 1,
+  "login": "user",
+  "nome": "User",
+  "roles": "USER",
+  "token": "&lt;jwt&gt;"
+}</code></pre>
+          </div>
+        </div>
+        <!doctype html>
+        <html lang="pt-BR">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <title>Workshop Node • Produtos</title>
+            <script src="https://cdn.tailwindcss.com"></script>
+            <script>tailwind.config = { darkMode: 'media' };</script>
+          </head>
+          <body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+            <main class="max-w-6xl mx-auto px-4 py-8">
+              <!-- Header -->
+              <header class="mb-8">
+                <h1 class="text-3xl font-semibold">Workshop Node</h1>
+                <p class="text-gray-600 dark:text-gray-400 mt-1">Consumindo a API local em <code class="px-1 rounded bg-gray-100 dark:bg-gray-800">GET /api/produtos</code></p>
+              </header>
+
+              <!-- Controles -->
+              <section class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <label class="block">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">Busca por nome</span>
+                  <input id="q" type="text" placeholder="Ex.: note, mouse…" class="mt-1 w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
+                </label>
+                <label class="block">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">Categoria</span>
+                  <select id="categoria" class="mt-1 w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">Todas</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">Ordenar por</span>
+                  <select id="ordenar" class="mt-1 w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="nome-asc">Nome (A→Z)</option>
+                    <option value="nome-desc">Nome (Z→A)</option>
+                    <option value="preco-asc">Preço (menor→maior)</option>
+                    <option value="preco-desc">Preço (maior→menor)</option>
+                  </select>
+                </label>
+                <div class="flex items-end">
+                  <button id="limpar" class="w-full rounded-md bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 px-3 py-2">Limpar</button>
+                </div>
+              </section>
+
+              <!-- Status -->
+              <div id="status" class="text-sm text-gray-600 dark:text-gray-400 mb-3">Carregando produtos…</div>
+
+              <!-- Lista de produtos -->
+              <section id="produtos" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Cards dos produtos -->
+              </section>
+
+              <p id="err" class="mt-4 hidden text-red-600 dark:text-red-400 font-medium"></p>
+
+              <footer class="mt-10 text-sm text-gray-600 dark:text-gray-400">
+                Página estática servida por Express. Arquivo: <code class="px-1 rounded bg-gray-100 dark:bg-gray-800">app/public/index.html</code>
+              </footer>
+            </main>
+
+            <script>
+              const $ = (s) => document.querySelector(s);
+              const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+              let TODOS = [];
+              const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+
+              const card = (p) => `
+                <article class="p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+                  <div class="flex items-start justify-between">
+                    <h3 class="text-lg font-semibold">${p.nome}</h3>
+                    <span class="text-xs px-2 py-1 rounded bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${p.categoria}</span>
+                  </div>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">ID: ${p.id}</p>
+                  <p class="mt-3 text-xl font-bold">${fmtBRL(p.preco)}</p>
+                </article>`;
+
+              function render(lista) {
+                $('#produtos').innerHTML = lista.map(card).join('');
+                const total = lista.length;
+                const cat = $('#categoria').value || 'todas as categorias';
+                $('#status').textContent = `${total} produto(s) encontrados em ${cat}.`;
+              }
+
+              function uniqueCategorias(data) {
+                return Array.from(new Set(data.map(p => p.categoria))).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+              }
+
+              function buildCategoriaOptions(data) {
+                const sel = $('#categoria');
+                const cats = uniqueCategorias(data);
+                cats.forEach(c => {
+                  const opt = document.createElement('option');
+                  opt.value = c; opt.textContent = c; sel.appendChild(opt);
+                });
+              }
+
+              function applyFilters() {
+                const q = $('#q').value.trim().toLowerCase();
+                const categoria = $('#categoria').value;
+                const ordenar = $('#ordenar').value;
+
+                let lista = TODOS.filter(p =>
+                  (categoria ? p.categoria === categoria : true) &&
+                  (q ? p.nome.toLowerCase().includes(q) : true)
+                );
+
+                const sorters = {
+                  'nome-asc':  (a,b)=> a.nome.localeCompare(b.nome,'pt-BR'),
+                  'nome-desc': (a,b)=> b.nome.localeCompare(a.nome,'pt-BR'),
+                  'preco-asc': (a,b)=> a.preco - b.preco,
+                  'preco-desc':(a,b)=> b.preco - a.preco,
+                };
+                lista.sort(sorters[ordenar] || sorters['nome-asc']);
+
+                render(lista);
+              }
+
+              async function carregar() {
+                try {
+                  const res = await fetch('/api/produtos');
+                  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+                  TODOS = await res.json();
+                  buildCategoriaOptions(TODOS);
+                  applyFilters();
+                } catch (err) {
+                  console.error(err);
+                  $('#err').textContent = `Falha ao carregar /api/produtos: ${err.message}`;
+                  $('#err').classList.remove('hidden');
+                  $('#status').textContent = 'Erro ao carregar produtos.';
+                }
+              }
+
+              // Eventos
+              ['input','change'].forEach(evt => $('#q').addEventListener(evt, applyFilters));
+              $('#categoria').addEventListener('change', applyFilters);
+              $('#ordenar').addEventListener('change', applyFilters);
+              $('#limpar').addEventListener('click', () => {
+                $('#q').value = '';
+                $('#categoria').value = '';
+                $('#ordenar').value = 'nome-asc';
+                applyFilters();
+              });
+
+              carregar();
+            </script>
+          </body>
+          </html>

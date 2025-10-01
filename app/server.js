@@ -1,6 +1,16 @@
 const express = require('express');
+const morgan = require ('morgan');
 const app = express();
 const PORT = 3000;
+
+// app.use(morgan('dev'))
+
+app.use((req, res, next) => {
+    console.log('Chegou requisição', new Date().toLocaleDateString(),
+        req.method, req.path) 
+    next()
+})
+
 
 // Array de produtos
 const produtos = [
@@ -16,9 +26,7 @@ const apiRouter = createApiRouter(express, produtos);
 app.use('/api', apiRouter);
 
 
-app.use('/', (req,res) => {
-    res.send("404 - Not Found")
-})
+app.use('/', express.static('public'));
 
 app.use((req,res) => {
     res.send("404 - Not Found")
